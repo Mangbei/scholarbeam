@@ -1,0 +1,104 @@
+% ============================================================================
+% academic-classic.sty
+% Classic University Lecture / Seminar Beamer Style (16:9, Clean Nav Bar)
+% Decoupled from color palette (default oxford-blue if none loaded).
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{academic-classic}[2026/12/09 Classic Academic Beamer Style]
+
+% ---------- Language Detection ----------
+\newif\ifslideszh
+\providecommand{\slideslang}{en}
+\def\@langzh{zh}
+\ifx\slideslang\@langzh
+  \slideszhtrue
+\else
+  \slideszhfalse
+\fi
+\newcommand{\zhen}[2]{\ifslideszh#1\else#2\fi}
+
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+
+\ifslideszh
+  \RequirePackage[UTF8,scheme=plain]{ctex}
+  \xeCJKsetup{CJKglue={\hskip 0pt plus 0.04em}}
+\else
+  \RequirePackage{fontspec}
+\fi
+
+\@ifpackageloaded{academic-palettes}{}{\RequirePackage[oxford-blue]{academic-palettes}}
+\RequirePackage{academic-components}
+
+% ---------- Classic Academic Chrome (Deep Primary Header + 3-Part Nav Footer) ----------
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=cInk}
+\setbeamercolor{structure}{fg=cPrimary}
+\setbeamercolor{frametitle}{bg=cPrimary,fg=white}
+\setbeamercolor{title}{bg=cPrimary,fg=white}
+\setbeamercolor{block title}{bg=cPrimary,fg=white}
+\setbeamercolor{block body}{bg=cPrimaryTint,fg=cInk}
+\setbeamercolor{block title alerted}{bg=cAlert,fg=white}
+\setbeamercolor{block body alerted}{bg=cAlertBg,fg=cInk}
+\setbeamercolor{block title example}{bg=cOk,fg=white}
+\setbeamercolor{block body example}{bg=cOkBg,fg=cInk}
+\setbeamercolor{author in head/foot}{bg=cPrimaryDark,fg=white}
+\setbeamercolor{title in head/foot}{bg=cPrimary,fg=white}
+\setbeamercolor{date in head/foot}{bg=cPrimaryMid,fg=white}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{enumerate items}[default]
+
+% Top Mini Section Headline
+\setbeamertemplate{headline}{%
+  \ifnum\value{framenumber}>1%
+    \leavevmode%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.1ex]{author in head/foot}%
+      \tiny\insertsectionnavigationhorizontal{\paperwidth}{\hskip0pt plus1filll}{}%
+    \end{beamercolorbox}%
+  \fi%
+}
+
+% Classic 3-Part Bottom Navigation Bar
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}>1%
+    \leavevmode%
+    \hbox{%
+      \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.5ex,dp=1.1ex,center]{author in head/foot}%
+        \usebeamerfont{author in head/foot}\insertshortauthor
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.52\paperwidth,ht=2.5ex,dp=1.1ex,center]{title in head/foot}%
+        \usebeamerfont{title in head/foot}\insertshorttitle
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.5ex,dp=1.1ex,right]{date in head/foot}%
+        \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{1.2em}
+        \insertframenumber\,/\,\inserttotalframenumber\hspace*{1.5ex}
+      \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+  \fi%
+}
+
+% ---------- Safe Chapter-Numbered Theorem Suite (Avoids Beamer Counter Deadlock) ----------
+\let\theorem\relax\let\endtheorem\relax
+\let\lemma\relax\let\endlemma\relax
+\let\corollary\relax\let\endcorollary\relax
+\let\definition\relax\let\enddefinition\relax
+\let\example\relax\let\endexample\relax
+\let\proposition\relax\let\endproposition\relax
+\let\remark\relax\let\endremark\relax
+
+\newcounter{thmc}[section]
+\renewcommand{\thethmc}{\thesection.\arabic{thmc}}
+\theoremstyle{definition}
+\newtheorem{theorem}[thmc]{\zhen{定理}{Theorem}}
+\newtheorem{lemma}[thmc]{\zhen{引理}{Lemma}}
+\newtheorem{proposition}[thmc]{\zhen{命题}{Proposition}}
+\newtheorem{corollary}[thmc]{\zhen{推论}{Corollary}}
+\newtheorem{definition}[thmc]{\zhen{定义}{Definition}}
+\newtheorem{example}[thmc]{\zhen{例}{Example}}
+\newtheorem{remark}[thmc]{\zhen{注}{Remark}}
+
+\endinput

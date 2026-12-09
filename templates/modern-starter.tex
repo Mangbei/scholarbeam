@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,9pt]{beamer}
+
+% 1. Choose Language: en (default) or zh
+\def\slideslang{en}
+% 2. Choose Decoupled Color Palette: pine-teal | oxford-blue | royal-purple | graphite | crimson
+\usepackage[pine-teal]{academic-palettes}
+% 3. Load Modern Academic Style
+\usepackage{academic-modern}
+
+\slidecontext{Academic Seminar $\cdot$ 2026}
+
+\begin{document}
+
+% ============================================================================
+% SLIDE 1: COVER
+% ============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \modernhero
+    {RESEARCH PRESENTATION $\;\cdot\;$ SEMINAR}
+    {Department / Lab $\;\cdot\;$ 2026}
+    {Your Paper or Project Title Goes Here:\\Clear Subtitle Framing the Core Contribution}
+    {One-sentence summary of the key method, dataset, or theoretical result}
+
+  % Bottom-Left Presenter Card
+  \node[anchor=north west,inner sep=0pt] at ([xshift=0.75cm,yshift=-4.85cm]current page.north west) {%
+    \begin{minipage}{6.6cm}
+      {\fontsize{11}{13}\selectfont\bfseries\color{cInk}Presenter Name}
+      \hspace{4pt}{\fontsize{8.2}{10}\selectfont\color{cMuted}(Presenter)}\\[5pt]
+      {\fontsize{8.2}{10.5}\selectfont\color{cBody}\textbf{Affiliation:} Your Lab / University}\\[8pt]
+      \begin{accentcard}[cPrimary]{Key Contribution Snapshot}
+        Concise summary of theoretical guarantees, empirical scale, or clinical/financial impact.
+      \end{accentcard}
+    \end{minipage}%
+  };
+
+  % Bottom-Right Roadmap
+  \node[anchor=north east,inner sep=0pt] at ([xshift=-0.75cm,yshift=-4.90cm]current page.north east) {%
+    \begin{minipage}{7.3cm}
+      {\fontsize{7.4}{8.5}\selectfont\bfseries\color{cPrimary}PRESENTATION ROADMAP}\par\vspace{5pt}
+      \begin{tikzpicture}
+        \node[anchor=west,inner sep=0pt] (r1) at (0,0) {\numc{cAlert}{1}\;\;{\fontsize{7.5}{9}\selectfont\bfseries\color{cInk}Motivation}\;{\fontsize{6.8}{8.5}\selectfont\color{cMuted}--- Core gap \& puzzle}};
+        \node[anchor=west,inner sep=0pt,below=0.28cm of r1.south west,anchor=north west] (r2) {\numc{cPrimary}{2}\;\;{\fontsize{7.5}{9}\selectfont\bfseries\color{cInk}Method / Mechanism}\;{\fontsize{6.8}{8.5}\selectfont\color{cMuted}--- Key formulation}};
+        \node[anchor=west,inner sep=0pt,below=0.28cm of r2.south west,anchor=north west] (r3) {\numc{cOk}{3}\;\;{\fontsize{7.5}{9}\selectfont\bfseries\color{cInk}Empirical Evidence}\;{\fontsize{6.8}{8.5}\selectfont\color{cMuted}--- Benchmarks \& ablations}};
+        \node[anchor=west,inner sep=0pt,below=0.28cm of r3.south west,anchor=north west] (r4) {\numc{cWarn}{4}\;\;{\fontsize{7.5}{9}\selectfont\bfseries\color{cInk}Implications}\;{\fontsize{6.8}{8.5}\selectfont\color{cMuted}--- Takeaways \& future work}};
+      \end{tikzpicture}
+    \end{minipage}%
+  };
+\end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+% SLIDE 2: EXAMPLE CONTENT FRAME
+% ============================================================================
+\slidekicker{01 $\cdot$ MOTIVATION}
+\bottomline{One crisp takeaway sentence summarizing why this slide matters.}
+\begin{frame}{Example Frame: Side-by-Side Structured Comparison}
+\vspace{-0.1cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.485\textwidth}
+    \begin{headerbox}[cPrimary]{Core Mechanism}[equal height group=ex]
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \key{Key Insight:} Concise, scannable academic phrasing.
+        \item \ok{Verified Gain:} Cite exact numbers and units from source.
+      \end{itemize}
+    \end{headerbox}
+  \end{column}
+  \begin{column}{0.485\textwidth}
+    \begin{headerbox}[cAlert]{Existing Bottleneck}[equal height group=ex]
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \hl{Failure Mode:} State concrete limitation of prior work.
+        \item \warn{Implication:} Why standard methods break down here.
+      \end{itemize}
+    \end{headerbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

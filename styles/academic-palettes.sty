@@ -1,0 +1,78 @@
+% ============================================================================
+% academic-palettes.sty
+% SJTUBeamer-inspired Decoupled Color Palette Module for Academic Beamer
+% Usage: \usepackage[pine-teal]{academic-palettes}
+% Options: pine-teal (default) | oxford-blue | royal-purple | graphite | crimson
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{academic-palettes}[2026/12/09 Decoupled Academic Color Palettes]
+
+\RequirePackage{xcolor}
+
+% ---------- Shared Semantic & Neutral Tokens (Pure Crisp White Canvas) ----------
+\definecolor{cOk}{RGB}{26,122,86}          % #1A7A56 Positive / Safe / Ours
+\definecolor{cOkBg}{RGB}{236,247,241}      % #ECF7F1 Soft Positive Tint
+\definecolor{cAlert}{RGB}{192,57,43}       % #C0392B Alert / Risk / Failure
+\definecolor{cAlertBg}{RGB}{253,242,241}   % #FDF2F1 Soft Alert Tint
+\definecolor{cWarn}{RGB}{180,115,20}       % #B47314 Insight / Callout Ochre
+\definecolor{cWarnBg}{RGB}{254,247,232}    % #FEF7E8 Soft Warm Amber Tint
+
+\definecolor{cInk}{RGB}{17,24,39}          % #111827 Crisp Charcoal Headline Ink
+\definecolor{cBody}{RGB}{51,65,85}         % #334155 Body Slate
+\definecolor{cMuted}{RGB}{100,116,139}     % #64748B Captions / Axes / Footnotes
+\definecolor{cBarGray}{RGB}{148,163,184}   % #94A3B8 Baseline Bar Gray
+\definecolor{cSurface}{RGB}{245,247,250}   % #F5F7FA Subtle Neutral Zone
+\definecolor{cBorder}{RGB}{216,224,232}    % #D8E0E8 Crisp Hairline Divider
+
+% ---------- Default Palette: Pine-Teal (Nature / MIT CSAIL Signature) ----------
+\newcommand{\@setpal@pineteal}{%
+  \definecolor{cPrimary}{RGB}{15,76,92}%      #0F4C5C Deep Pine-Teal
+  \definecolor{cPrimaryMid}{RGB}{24,104,117}% #186875 Medium Pine-Teal
+  \definecolor{cPrimaryDark}{RGB}{11,57,69}%  #0B3945 Deepest Petrol-Teal
+  \definecolor{cPrimaryTint}{RGB}{240,247,248}% #F0F7F8 Soft Teal Surface
+}
+
+% ---------- Palette: Oxford-Blue (Classic Academic / CS & Engineering Navy) ----------
+\newcommand{\@setpal@oxfordblue}{%
+  \definecolor{cPrimary}{RGB}{27,54,93}%      #1B365D Oxford Academic Navy
+  \definecolor{cPrimaryMid}{RGB}{42,82,138}%  #2A528A Medium Academic Blue
+  \definecolor{cPrimaryDark}{RGB}{17,36,64}%  #112440 Deep Midnight Navy
+  \definecolor{cPrimaryTint}{RGB}{238,244,250}% #EEF4FA Soft Ice-Blue Surface
+}
+
+% ---------- Palette: Royal-Purple (Biomedical / Medicine / Life Sciences) ----------
+\newcommand{\@setpal@royalpurple}{%
+  \definecolor{cPrimary}{RGB}{74,37,116}%     #4A2574 Deep Academic Purple
+  \definecolor{cPrimaryMid}{RGB}{102,57,153}% #663999 Medium Iris Purple
+  \definecolor{cPrimaryDark}{RGB}{50,23,82}%  #321752 Deepest Plum
+  \definecolor{cPrimaryTint}{RGB}{244,239,250}% #F4EFFA Soft Lavender Surface
+}
+
+% ---------- Palette: Graphite (Institutional Finance / Quantitative Economics) ----------
+\newcommand{\@setpal@graphite}{%
+  \definecolor{cPrimary}{RGB}{38,50,56}%      #263238 Institutional Graphite
+  \definecolor{cPrimaryMid}{RGB}{69,90,100}%  #455A64 Steel Charcoal
+  \definecolor{cPrimaryDark}{RGB}{23,32,36}%  #172024 Obsidian Slate
+  \definecolor{cPrimaryTint}{RGB}{241,244,246}% #F1F4F6 Cool Pewter Surface
+}
+
+% ---------- Palette: Crimson (Formal Institutional / SJTU / Stanford Burgundy) ----------
+\newcommand{\@setpal@crimson}{%
+  \definecolor{cPrimary}{RGB}{140,29,64}%     #8C1D40 Academic Burgundy
+  \definecolor{cPrimaryMid}{RGB}{173,46,86}%  #AD2E56 Medium Crimson
+  \definecolor{cPrimaryDark}{RGB}{99,18,44}%  #63122C Deep Maroon
+  \definecolor{cPrimaryTint}{RGB}{251,240,243}% #FBF0F3 Soft Rose Surface
+}
+
+% Initialize default
+\@setpal@pineteal
+
+% Package options
+\DeclareOption{pine-teal}{\@setpal@pineteal}
+\DeclareOption{oxford-blue}{\@setpal@oxfordblue}
+\DeclareOption{royal-purple}{\@setpal@royalpurple}
+\DeclareOption{graphite}{\@setpal@graphite}
+\DeclareOption{crimson}{\@setpal@crimson}
+\ProcessOptions\relax
+
+\endinput

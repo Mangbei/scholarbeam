@@ -1,0 +1,150 @@
+% ============================================================================
+% academic-components.sty
+% Universal Cross-Domain Academic Components (Cards, Badges, TikZ, pgfplots)
+% All colors bind dynamically to academic-palettes.sty semantic tokens.
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{academic-components}[2026/12/09 Cross-Domain Academic Slide Components]
+
+\RequirePackage{amsmath,amssymb,bm,mathtools}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array,tabularx,multirow,colortbl}
+\RequirePackage{fontawesome5}
+\RequirePackage{xurl}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{
+  arrows.meta,positioning,shapes.geometric,shapes.misc,calc,fit,backgrounds,
+  decorations.pathreplacing,matrix
+}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\graphicspath{{figures/}{assets/diagrams/}}
+
+% ---------- Inline Semantic Helpers ----------
+\newcommand{\hl}[1]{\textcolor{cAlert}{\textbf{#1}}}
+\newcommand{\key}[1]{\textcolor{cPrimary}{\textbf{#1}}}
+\newcommand{\ok}[1]{\textcolor{cOk}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{cWarn}{\textbf{#1}}}
+\newcommand{\src}[1]{{\fontsize{6.3}{7.4}\selectfont\color{cMuted}#1}}
+\newcommand{\sechead}[1]{\leavevmode{\fontsize{8.5}{9.8}\selectfont\bfseries\color{cPrimary}#1}\par\vspace{2.5pt}}
+
+% Circular Number Badge: \numc{color}{1}
+\newcommand{\numc}[2]{%
+  \tikz[baseline=(c.base)]{%
+    \node[circle,fill=#1,text=white,inner sep=0pt,minimum size=1.24em,font=\fontsize{6.5}{6.5}\selectfont\bfseries](c){#2};%
+  }%
+}
+
+% Status Pill Badge: \pill{color}{TEXT}
+\newcommand{\pill}[2]{%
+  \tikz[baseline=(c.base)]{%
+    \node[fill=#1,text=white,rounded corners=2pt,inner xsep=4.5pt,inner ysep=1.7pt,font=\fontsize{6.1}{6.4}\selectfont\bfseries](c){#2};%
+  }%
+}
+
+% Soft Outline Tag: \softtag{color}{bg}{TEXT}
+\newcommand{\softtag}[3]{%
+  \tikz[baseline=(c.base)]{%
+    \node[fill=#2,draw=#1!45,line width=0.4pt,text=#1,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\fontsize{6.1}{6.4}\selectfont\bfseries](c){#3};%
+  }%
+}
+
+% ---------- Structured Flat tcolorbox Cards (Zero Fuzzy Shadows) ----------
+% 1. Left-Accent Card (Nature / MIT style)
+\newtcolorbox{accentcard}[2][cPrimary]{%
+  enhanced,arc=2.5pt,boxrule=0.45pt,colframe=cBorder,colback=white,
+  borderline west={2.6pt}{0pt}{#1},
+  left=6pt,right=5pt,top=3.5pt,bottom=3.5pt,
+  before skip=1.5pt,after skip=2.5pt,
+  fonttitle=\fontsize{7.5}{8.5}\selectfont\bfseries,coltitle=#1,
+  colbacktitle=white,titlerule=0pt,toptitle=2.5pt,bottomtitle=0pt,
+  fontupper=\fontsize{6.8}{8.6}\selectfont\color{cBody}\raggedright,
+  title={#2}
+}
+
+% 2. Solid Header-Bar Module (Supports [equal height group=...])
+\NewTColorBox{headerbox}{O{cPrimary} m O{}}{%
+  enhanced,arc=2.8pt,boxrule=0.55pt,colframe=#1!40,colback=white,
+  colbacktitle=#1,coltitle=white,
+  fonttitle=\fontsize{7.3}{8.3}\selectfont\bfseries,
+  toptitle=2.4pt,bottomtitle=2.4pt,lefttitle=5.5pt,righttitle=5.5pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt,
+  before skip=0pt,after skip=1.5pt,
+  fontupper=\fontsize{6.75}{8.5}\selectfont\color{cBody}\raggedright,
+  title={#2},#3
+}
+
+% 3. Formula / Highlight Box
+\newtcolorbox{eqbox}[1][cPrimaryTint]{%
+  enhanced,arc=2.5pt,boxrule=0.5pt,colframe=cPrimary!35,colback=#1,
+  left=5.5pt,right=5.5pt,top=3pt,bottom=3pt,
+  before skip=1.5pt,after skip=1.5pt,
+  fontupper=\fontsize{6.9}{8.6}\selectfont\color{cInk}
+}
+
+% 4. Soft Neutral Grouping Zone
+\newtcolorbox{zonebox}[1][cSurface]{%
+  enhanced,arc=3pt,boxrule=0.45pt,colframe=cBorder,colback=#1,
+  left=5pt,right=5pt,top=4pt,bottom=4pt,
+  before skip=0pt,after skip=1.5pt,
+  fontupper=\fontsize{6.8}{8.6}\selectfont\color{cBody}\raggedright
+}
+
+% 5. Compact Metric KPI Tile: \kpi{color}{bg}{BIG VALUE}{Label}
+\newcommand{\kpi}[4]{%
+  \begin{tcolorbox}[enhanced,arc=2.5pt,boxrule=0.4pt,colframe=#1!30,colback=#2,
+    borderline west={2.6pt}{0pt}{#1},left=5.5pt,right=3.5pt,top=2.8pt,bottom=2.8pt,
+    before skip=0pt,after skip=0pt,halign=flush left]
+    {\fontsize{12.6}{14}\selectfont\bfseries\color{#1}#3}\par\vspace{1pt}
+    {\fontsize{6.25}{7.5}\selectfont\color{cBody}\raggedright#4}
+  \end{tcolorbox}%
+}
+
+% 6. Height-Clamped Framed Paper Figure Panel: \figpanel[maxheight]{imagepath}{caption}
+\newcommand{\figpanel}[3][3.2cm]{%
+  \begin{tcolorbox}[enhanced,arc=2.5pt,boxrule=0.5pt,colframe=cBorder,colback=white,
+    left=3pt,right=3pt,top=2.5pt,bottom=2.5pt,before skip=0pt,after skip=2pt]
+    \centering
+    \includegraphics[width=0.98\linewidth,height=#1,keepaspectratio]{#2}%
+    \if\relax\detokenize{#3}\relax\else
+      \par\vspace{1.5pt}{\fontsize{6.0}{7.0}\selectfont\color{cMuted}\raggedright #3}%
+    \fi
+  \end{tcolorbox}%
+}
+
+% ---------- Universal Academic TikZ Styles (CJK-Safe flush center!) ----------
+\tikzset{
+  nodebase/.style={rounded corners=2.8pt,line width=0.55pt,align=flush center,inner sep=4pt,font=\fontsize{6.7}{8.2}\selectfont},
+  tnode/.style={nodebase,draw=cPrimary!65,fill=cPrimaryTint,text=cInk},
+  gnode/.style={nodebase,draw=cOk!75,fill=cOkBg,text=cInk},
+  rnode/.style={nodebase,draw=cAlert!75,fill=cAlertBg,text=cInk},
+  anode/.style={nodebase,draw=cWarn!75,fill=cWarnBg,text=cInk},
+  snode/.style={nodebase,draw=cBarGray,fill=cSurface,text=cInk},
+  dnode/.style={nodebase,draw=cPrimary,fill=cPrimary,text=white,font=\fontsize{6.9}{8.4}\selectfont\bfseries},
+  arr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=cPrimary!85,line width=0.72pt},
+  garr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=cOk!85,line width=0.75pt},
+  rarr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=cAlert!85,line width=0.75pt},
+  darr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=cAlert!85,line width=0.75pt,dashed},
+  sarr/.style={-{Stealth[length=4pt,width=3pt]},draw=cMuted,line width=0.65pt},
+}
+
+% ---------- pgfplots Unified Scientific Styling ----------
+\pgfplotsset{
+  sciplot/.style={
+    axis lines=left,
+    axis line style={cMuted,line width=0.6pt},
+    tick style={cMuted,line width=0.5pt},
+    tick label style={font=\fontsize{6.3}{7}\selectfont\color{cBody}},
+    label style={font=\fontsize{6.7}{7.5}\selectfont\color{cBody}},
+    major grid style={cBorder!75,line width=0.4pt},
+  }
+}
+
+% ---------- Clean Math Shortcuts ----------
+\providecommand{\PP}{\mathbb{P}}
+\providecommand{\EE}{\mathbb{E}}
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\endinput

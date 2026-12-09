@@ -1,0 +1,136 @@
+% ============================================================================
+% academic-modern.sty
+% Flagship Modern Academic Beamer Style (Nature / MIT CSAIL x Research Defense)
+% Pure crisp white canvas + Kicker + Accent Rule + Full-Width Bottom-Line Bar
+% Decoupled from color palette (load academic-palettes before this package).
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{academic-modern}[2026/12/09 Modern Academic Beamer Style]
+
+% ---------- Language Detection (\def\slideslang{zh} or {en}, default en) ----------
+\newif\ifslideszh
+\providecommand{\slideslang}{en}
+\def\@langzh{zh}
+\ifx\slideslang\@langzh
+  \slideszhtrue
+\else
+  \slideszhfalse
+\fi
+\newcommand{\zhen}[2]{\ifslideszh#1\else#2\fi}
+
+% ---------- Clean Typography & Cross-OS Font Stack (XeLaTeX) ----------
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.52cm, text margin right=0.52cm}
+
+\ifslideszh
+  \RequirePackage[UTF8,scheme=plain]{ctex}
+  \xeCJKsetup{CJKglue={\hskip 0pt plus 0.04em}}
+\else
+  \RequirePackage{fontspec}
+\fi
+
+% Graceful cross-platform Sans & Mono selection (macOS -> TeX Live OpenType -> fallback)
+\IfFontExistsTF{Helvetica Neue}{%
+  \setsansfont{Helvetica Neue}[
+    UprightFont = *,
+    BoldFont = * Bold,
+    ItalicFont = * Italic,
+    BoldItalicFont = * Bold Italic
+  ]
+}{%
+  \IfFontExistsTF{IBM Plex Sans}{%
+    \setsansfont{IBM Plex Sans}
+  }{%
+    \IfFontExistsTF{Fira Sans}{\setsansfont{Fira Sans}}{}
+  }
+}
+
+\IfFontExistsTF{Menlo}{%
+  \setmonofont{Menlo}[Scale=0.84]
+}{%
+  \IfFontExistsTF{IBM Plex Mono}{%
+    \setmonofont{IBM Plex Mono}[Scale=0.84]
+  }{%
+    \IfFontExistsTF{Fira Mono}{\setmonofont{Fira Mono}[Scale=0.84]}{}
+  }
+}
+
+% ---------- Ensure Palette & Components Loaded ----------
+\@ifpackageloaded{academic-palettes}{}{\RequirePackage[pine-teal]{academic-palettes}}
+\RequirePackage{academic-components}
+
+% ---------- Base Beamer Colors & Lists ----------
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=cInk}
+\setbeamercolor{structure}{fg=cPrimary}
+\setbeamercolor{itemize item}{fg=cPrimary}
+\setbeamercolor{itemize subitem}{fg=cPrimaryMid}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+% ---------- Per-Slide Kicker, Context & Bottom-Line State ----------
+\newcommand{\slidekickertext}{}
+\newcommand{\slidecontexttext}{}
+\newcommand{\slidebottomlinetext}{}
+\newcommand{\slidebottomlabel}{\zhen{核心结论：}{Bottom Line:}}
+
+\newcommand{\slidekicker}[1]{\gdef\slidekickertext{#1}}
+\newcommand{\slidecontext}[1]{\gdef\slidecontexttext{#1}}
+\newcommand{\bottomline}[1]{\gdef\slidebottomlinetext{#1}}
+\newcommand{\bottomlinelabel}[1]{\gdef\slidebottomlabel{#1}}
+
+% ---------- Clean Modern Action-Headline Frametitle ----------
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.14cm}%
+  \begin{tikzpicture}[remember picture]
+    \node[anchor=west,inner sep=0pt,font=\fontsize{6.2}{7}\selectfont\bfseries\color{cPrimary}] (k) at (0,0) {\slidekickertext};
+    \node[anchor=east,inner sep=0pt,font=\fontsize{6.2}{7}\selectfont\color{cMuted}] at (\textwidth,0) {\slidecontexttext};
+    \node[anchor=north west,inner sep=0pt,text width=\textwidth,font=\fontsize{11.4}{13}\selectfont\bfseries\color{cInk},align=flush left] (t) at (0,-0.21) {\hyphenpenalty=10000\exhyphenpenalty=10000\insertframetitle};
+    \draw[cBorder,line width=0.55pt] (0,-0.69) -- (\textwidth,-0.69);
+    \draw[cPrimary,line width=1.8pt] (0,-0.69) -- (2.1,-0.69);
+  \end{tikzpicture}%
+  \vspace*{-0.18cm}%
+}
+
+% ---------- Signature Full-Width Bottom-Line Footline (Reserved Height) ----------
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}>1%
+    \leavevmode%
+    \vbox to 0.56cm{%
+      \vfill%
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[cPrimary] (current page.south west) rectangle ([yshift=0.52cm]current page.south east);
+        \node[anchor=west,text=white,font=\fontsize{6.8}{7.8}\selectfont,inner sep=0pt]
+          at ([xshift=0.52cm,yshift=0.26cm]current page.south west)
+          {\textbf{\slidebottomlabel}\;\slidebottomlinetext};
+        \node[anchor=east,text=white!88!cPrimaryTint,font=\fontsize{6.9}{7.8}\selectfont\bfseries,inner sep=0pt]
+          at ([xshift=-0.52cm,yshift=0.26cm]current page.south east)
+          {\insertframenumber\,/\,\inserttotalframenumber};
+      \end{tikzpicture}%
+    }%
+  \fi%
+}
+
+% ---------- Reusable Modern Hero Cover Helper ----------
+% Usage: \modernhero{TOP LEFT TAG}{TOP RIGHT TAG}{MAIN TITLE}{SUBTITLE}
+% Leaves the bottom half (yshift=-4.85cm downward) open for presenter card + roadmap.
+\newcommand{\modernhero}[4]{%
+  \fill[cPrimary] (current page.north west) rectangle ([yshift=-4.30cm]current page.north east);
+  \fill[cPrimaryDark!55!cPrimary,opacity=0.45]
+    ([xshift=11.4cm]current page.north west) -- (current page.north east)
+    -- ([yshift=-4.30cm]current page.north east) -- ([xshift=9.6cm,yshift=-4.30cm]current page.north west) -- cycle;
+  \fill[cOk] ([yshift=-4.30cm]current page.north west) rectangle ([xshift=5.2cm,yshift=-4.39cm]current page.north west);
+  \fill[cWarn] ([xshift=5.2cm,yshift=-4.30cm]current page.north west) rectangle ([xshift=8.0cm,yshift=-4.39cm]current page.north west);
+  \fill[cBorder] ([xshift=8.0cm,yshift=-4.30cm]current page.north west) rectangle ([yshift=-4.39cm]current page.north east);
+  \node[anchor=west,font=\fontsize{7.4}{8.5}\selectfont\bfseries,text=white!85!cWarnBg]
+    at ([xshift=0.75cm,yshift=-0.58cm]current page.north west) {#1};
+  \node[anchor=east,font=\fontsize{7.4}{8.5}\selectfont,text=white!82!cPrimaryTint]
+    at ([xshift=-0.75cm,yshift=-0.58cm]current page.north east) {#2};
+  \node[anchor=north west,text width=14.4cm,font=\fontsize{15.8}{19.5}\selectfont\bfseries,text=white,inner sep=0pt,align=flush left]
+    at ([xshift=0.75cm,yshift=-1.06cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #3};
+  \node[anchor=north west,text width=14.0cm,font=\fontsize{8.6}{11.2}\selectfont,text=white!86!cPrimaryTint,inner sep=0pt,align=flush left]
+    at ([xshift=0.75cm,yshift=-3.25cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #4};
+}
+
+\endinput
